@@ -7,6 +7,8 @@
 
 #include "SimpleIntegrator.hpp"
 
+#include "Parallel.hpp"
+
 namespace raytracer::integrator {
 SimpleIntegrator::SimpleIntegrator(int maxDepth): _maxDepth{maxDepth}
 {}
@@ -60,15 +62,15 @@ maths::Color SimpleIntegrator::accumulatedRadiance(
 void SimpleIntegrator::render(const scene::Scene &scene,
     const camera::ICamera &camera, camera::Film &film) const
 {
-    for (auto y = 0; y < film.height(); ++y) {
+    parallelRows(film.height(), [&](const int y) {
         for (auto x = 0; x < film.width(); ++x) {
             const double u = (x + 0.5) / static_cast<double>(film.width());
             const double v = (y + 0.5) / static_cast<double>(film.height());
 
-            maths::Ray ray = camera.generateRay(u, v);
-            maths::Color color = accumulatedRadiance(ray, scene, _maxDepth);
-            film.addSample(x, y, color);
+            const maths::Ray ray = camera.generateRay(u, v);
+
+            film.addSample(x, y, accumulatedRadiance(ray, scene, _maxDepth));
         }
-    }
+    });
 }
 } // namespace raytracer::integrator

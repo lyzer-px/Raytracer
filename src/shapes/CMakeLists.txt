@@ -12,7 +12,9 @@ add_library(shapes STATIC IShape.cpp Sphere.cpp
         Cone.cpp
         include/Cone.hpp
         Triangle.cpp
-        include/Triangle.hpp)
+        include/Triangle.hpp
+        ObjLoader.cpp
+        include/ObjLoader.hpp)
 
 target_include_directories(shapes PUBLIC include)
 

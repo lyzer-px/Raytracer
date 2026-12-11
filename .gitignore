@@ -48,3 +48,9 @@ build/
 .idea/
 *.ppm
 .cache
+
+# Wavefront meshes are assets, not compiled object files (*.obj above)
+!assets/*.obj
+
+# Rendered output
+renders/

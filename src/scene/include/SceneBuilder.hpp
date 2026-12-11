@@ -12,6 +12,7 @@
 #include "FactoryTemplate.hpp"
 #include "IMaterial.hpp"
 #include "IShape.hpp"
+#include "ObjLoader.hpp"
 #include "jsonParser.hpp"
 #include "PerspectiveCamera.hpp"
 #include "Scene.hpp"
@@ -60,6 +61,9 @@ private:
     void buildLights(const nlohmann::json &config);
 
     void buildMesh(const nlohmann::json &primitive);
+
+    [[nodiscard]] static shape::ObjMesh meshFromJson(
+        const nlohmann::json &cfg);
 
     [[nodiscard]] static maths::Transform parseTransform(
         const nlohmann::json &operations);

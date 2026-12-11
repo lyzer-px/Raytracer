@@ -7,16 +7,37 @@
 
 #include "RecursiveIntegrator.hpp"
 #include "maths.hpp"
-#ifdef RAYTRACER_DEBUG
-#include <cstdio>
-#endif
+#include "Parallel.hpp"
+
+#include <stdexcept>
+#include <string>
 
 namespace raytracer {
 namespace integrator {
+namespace {
+// Caps one sample's share of the pixel. A single specular or dielectric path
+// returning a huge radiance would otherwise blow the pixel to white (a
+// "firefly"), which no spatial filter can recover. Biases very bright
+// highlights slightly dark -- raise it if highlights look dull.
+constexpr double MAX_SAMPLE_RADIANCE = 4.0;
+} // namespace
+
 RecursiveIntegrator::RecursiveIntegrator(
-    const int &maxDepth/*, int samplesPerPixel*/): _maxDepth{maxDepth}
-/*, _samplesPerPixel{samplesPerPixel}*/
-{}
+    const int maxDepth, const int samplesPerPixel):
+    _maxDepth{maxDepth}, _samplesPerPixel{samplesPerPixel}
+{
+    // Both failures are silent otherwise: 0 samples divides by zero and writes
+    // a black frame, a negative depth never reaches the depth == 0 base case
+    // and recurses until the stack dies.
+    if (samplesPerPixel < 1)
+        throw std::invalid_argument(
+            "samples_per_pixel must be at least 1, got "
+            + std::to_string(samplesPerPixel));
+    if (maxDepth < 0)
+        throw std::invalid_argument(
+            "max_depth must not be negative, got "
+            + std::to_string(maxDepth));
+}
 
 maths::Color RecursiveIntegrator::accumulatedRadiance(const maths::Ray &ray,
     const scene::Scene &scene, int depth) const
@@ -68,7 +89,7 @@ maths::Color RecursiveIntegrator::accumulatedRadiance(const maths::Ray &ray,
 void RecursiveIntegrator::render(const scene::Scene &scene,
     const camera::ICamera &camera, camera::Film &film) const
 {
-    for (auto y = 0; y < film.height(); ++y) {
+    parallelRows(film.height(), [&](const int y) {
         for (auto x = 0; x < film.width(); ++x) {
             maths::Color accumulated(0.0, 0.0, 0.0);
 
@@ -80,26 +101,17 @@ void RecursiveIntegrator::render(const scene::Scene &scene,
                     (y + maths::randomNumber<double>()) /
                     static_cast<double>(film.height());
 
-                maths::Ray ray = camera.generateRay(u, v);
-#ifdef RAYTRACER_DEBUG
-                const bool isDebugPixel = (x == 960 && y == 0 && s == 0);
-                if (isDebugPixel)
-                    printf("DEBUG pixel(960,0): ray=(%f,%f,%f)->(%f,%f,%f) tMax=%f\n",
-                        ray.origin.x(), ray.origin.y(), ray.origin.z(),
-                        ray.direction.x(), ray.direction.y(), ray.direction.z(),
-                        ray.tMax);
-#endif
-                auto radiance = accumulatedRadiance(ray, scene, _maxDepth);
-#ifdef RAYTRACER_DEBUG
-                if (isDebugPixel)
-                    printf("DEBUG result: radiance=(%f,%f,%f)\n", radiance.r, radiance.g, radiance.b);
-#endif
-                accumulated = accumulated + radiance * (1.0 / _samplesPerPixel);
+                const maths::Ray ray = camera.generateRay(u, v);
+
+                accumulated = accumulated +
+                    accumulatedRadiance(ray, scene, _maxDepth)
+                        .clampTo(MAX_SAMPLE_RADIANCE)
+                    * (1.0 / _samplesPerPixel);
             }
 
-            film.addSample(x, y, accumulated/* * (1.0 / _samplesPerPixel)*/);
+            film.addSample(x, y, accumulated);
         }
-    }
+    });
 }
 } // integrator
 } // raytracer

@@ -9,6 +9,7 @@
 #include <iostream>
 #include <memory>
 
+#include "Denoiser.hpp"
 #include "RecursiveIntegrator.hpp"
 #include "Scene.hpp"
 #include "SceneBuilder.hpp"
@@ -18,22 +19,26 @@ void start(const std::string configPath)
 {
     constexpr auto width  = 1920;
     constexpr auto height = 1080;
-    raytracer::camera::Film film(width, height);
-
-    raytracer::scene::SceneBuilder builder;
-    raytracer::integrator::RecursiveIntegrator integrator;
 
     std::ifstream ifs(configPath);
     if (!ifs)
         throw std::runtime_error(
             std::string("Failed to open config file: ") + configPath);
+
     nlohmann::json config;
     ifs >> config;
+
+    raytracer::camera::Film film(width, height);
+    raytracer::scene::SceneBuilder builder;
+    raytracer::integrator::RecursiveIntegrator integrator(
+        config.value("max_depth", 5), config.value("samples_per_pixel", 32));
+
     builder.buildScene(config);
     integrator.render(*builder.scene(), *builder.camera(), film);
 
     const std::string outputPath = "output7.ppm";
-    raytracer::camera::Film::write(film, outputPath);
+    raytracer::camera::Film::write(raytracer::camera::denoise(film),
+        outputPath);
 
     std::cout << "Rendered: " << outputPath << "\n";
 }

@@ -15,7 +15,7 @@ namespace integrator {
 
 class RecursiveIntegrator: public IIntegrator {
 public:
-    explicit RecursiveIntegrator(const int &maxDepth = 5);
+    explicit RecursiveIntegrator(int maxDepth = 5, int samplesPerPixel = 32);
 
     [[nodiscard]] maths::Color accumulatedRadiance(const maths::Ray &ray,
         const scene::Scene &scene, int depth) const override;
@@ -24,8 +24,8 @@ public:
         camera::Film &film) const override;
 
 private:
-    int _maxDepth        = 5;
-    int _samplesPerPixel = 32;
+    int _maxDepth;
+    int _samplesPerPixel;
 };
 
 } // integrator

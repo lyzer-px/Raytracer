@@ -44,6 +44,13 @@ Color Color::clamp() const
         std::max(0.0, std::min(1.0, g)), std::max(0.0, std::min(1.0, b)));
 }
 
+Color Color::clampTo(double maxValue) const
+{
+    return Color(std::max(0.0, std::min(maxValue, r)),
+        std::max(0.0, std::min(maxValue, g)),
+        std::max(0.0, std::min(maxValue, b)));
+}
+
 Color Color::toRgb() const
 {
     return Color(std::round(r * MAX_RGB_VALUE), std::round(g * MAX_RGB_VALUE),

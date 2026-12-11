@@ -1,0 +1,29 @@
+# cube, same geometry as the inline mesh in config/cube.json
+# deliberately mixes reference forms to exercise the parser
+mtllib ignored.mtl
+o cube
+v -10.0 -10.0  0.0
+v  10.0 -10.0  0.0
+v  10.0  10.0  0.0
+v -10.0  10.0  0.0
+v -10.0 -10.0 20.0
+v  10.0 -10.0 20.0
+v  10.0  10.0 20.0
+v -10.0  10.0 20.0
+vt 0.0 0.0
+vn 0.0 0.0 1.0
+s off
+g faces
+usemtl ignored
+f 1 3 2
+f 1 4 3
+f 5/1 6/1 7/1
+f 5//1 7//1 8//1
+f 1/1/1 2/1/1 6/1/1
+f 1 6 5
+f 4 7 3
+f 4 8 7
+f 1 5 8
+f 1 8 4
+f 2 3 7
+f -7 -2 -3
