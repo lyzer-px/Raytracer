@@ -31,8 +31,10 @@ double sphericalPhi(const Vector3d &v);
 template <typename T>
 double randomNumber()
 {
-    static std::uniform_real_distribution<T> distribution(0.0, 1.0);
-    static std::mt19937 generator(std::random_device{}());
+    // thread_local, not static: mt19937 mutates on every call, so a shared
+    // generator is a data race across render threads.
+    thread_local std::uniform_real_distribution<T> distribution(0.0, 1.0);
+    thread_local std::mt19937 generator(std::random_device{}());
 
     return distribution(generator);
 }

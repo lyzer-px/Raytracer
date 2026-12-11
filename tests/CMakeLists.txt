@@ -16,10 +16,18 @@ add_executable(
         maths/PointTests.cpp
         maths/RayTests.cpp
         maths/TransformTests.cpp
+        ParallelTests.cpp
+        DenoiserTests.cpp
+        ObjLoaderTests.cpp
 )
+target_include_directories(unit_tests PRIVATE
+        ${CMAKE_SOURCE_DIR}/src/integrators/include)
 target_link_libraries(
         unit_tests
         maths
+        camera
+        shapes
+        Threads::Threads
         GTest::gtest_main
 )
 

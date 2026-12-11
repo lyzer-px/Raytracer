@@ -25,6 +25,9 @@ struct Color {
 
     // Clamps the color components to the range [0, 1]
     Color clamp() const;
+
+    // Clamps the color components to the range [0, maxValue]
+    Color clampTo(double maxValue) const;
     Color toRgb() const;
 };
 

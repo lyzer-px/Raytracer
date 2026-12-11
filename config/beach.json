@@ -1,0 +1,1728 @@
+{
+  "background_color": [
+    170,
+    198,
+    228
+  ],
+  "samples_per_pixel": 420,
+  "max_depth": 12,
+  "camera": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "position": [
+      2,
+      -26,
+      11
+    ],
+    "target": [
+      0,
+      300,
+      26
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov": 64
+  },
+  "materials": [
+    {
+      "id": "sand",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          208,
+          186,
+          148
+        ]
+      }
+    },
+    {
+      "id": "wet_sand",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          142,
+          120,
+          90
+        ]
+      }
+    },
+    {
+      "id": "water",
+      "type": "dielectric",
+      "config": {
+        "ior": 1.33
+      }
+    },
+    {
+      "id": "deep",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          14,
+          34,
+          44
+        ]
+      }
+    },
+    {
+      "id": "rock",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          88,
+          84,
+          80
+        ]
+      }
+    },
+    {
+      "id": "rock_pale",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          132,
+          126,
+          116
+        ]
+      }
+    },
+    {
+      "id": "ball_red",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          198,
+          62,
+          54
+        ]
+      }
+    },
+    {
+      "id": "ball_white",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          238,
+          236,
+          230
+        ]
+      }
+    },
+    {
+      "id": "can",
+      "type": "metal",
+      "config": {
+        "eta": [
+          1.35,
+          0.97,
+          0.62
+        ],
+        "k": [
+          7.47,
+          6.4,
+          5.3
+        ],
+        "fuzz": 0.2
+      }
+    },
+    {
+      "id": "bottle",
+      "type": "dielectric",
+      "config": {
+        "ior": 1.52
+      }
+    },
+    {
+      "id": "wood",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          112,
+          88,
+          62
+        ]
+      }
+    },
+    {
+      "id": "rope",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          176,
+          156,
+          120
+        ]
+      }
+    },
+    {
+      "id": "sundisc",
+      "type": "emissive",
+      "config": {
+        "radiance": [
+          255,
+          226,
+          176
+        ]
+      }
+    }
+  ],
+  "primitives": [
+    {
+      "type": "geometric_primitive",
+      "material_id": "sand",
+      "shape": {
+        "type": "plane",
+        "config": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "wet_sand",
+      "config": {
+        "vertices": [
+          [
+            -1400,
+            46,
+            0.02
+          ],
+          [
+            1400,
+            46,
+            0.02
+          ],
+          [
+            1400,
+            96,
+            0.02
+          ],
+          [
+            -1400,
+            96,
+            0.02
+          ],
+          [
+            -1400,
+            46,
+            0.12
+          ],
+          [
+            1400,
+            46,
+            0.12
+          ],
+          [
+            1400,
+            96,
+            0.12
+          ],
+          [
+            -1400,
+            96,
+            0.12
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            6,
+            2
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            7,
+            3
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            6,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "water",
+      "config": {
+        "vertices": [
+          [
+            -1400,
+            48,
+            0.3
+          ],
+          [
+            1400,
+            48,
+            0.3
+          ],
+          [
+            1400,
+            93,
+            0.3
+          ],
+          [
+            -1400,
+            93,
+            0.3
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "deep",
+      "config": {
+        "vertices": [
+          [
+            -1400,
+            92,
+            -22.0
+          ],
+          [
+            1400,
+            92,
+            -22.0
+          ],
+          [
+            1400,
+            4200,
+            -22.0
+          ],
+          [
+            -1400,
+            4200,
+            -22.0
+          ],
+          [
+            -1400,
+            92,
+            0.9
+          ],
+          [
+            1400,
+            92,
+            0.9
+          ],
+          [
+            1400,
+            4200,
+            0.9
+          ],
+          [
+            -1400,
+            4200,
+            0.9
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            6,
+            2
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            7,
+            3
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            6,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "water",
+      "config": {
+        "vertices": [
+          [
+            -1400,
+            92,
+            1.2
+          ],
+          [
+            1400,
+            92,
+            1.2
+          ],
+          [
+            1400,
+            4200,
+            1.2
+          ],
+          [
+            -1400,
+            4200,
+            1.2
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "sundisc",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 92,
+          "position": [
+            -70,
+            2600,
+            165
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.6226165245115904,
+          "position": [
+            -77.51358347340854,
+            -33.40659086830479,
+            1.442439088481375
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.9623969893691791,
+          "position": [
+            15.788081894943247,
+            -9.774219139615589,
+            0.5293183441530486
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.995595186008933,
+          "position": [
+            -203.50191028552666,
+            -2.2989747971375536,
+            0.5475773523049132
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.1466454912190076,
+          "position": [
+            -33.21155677729385,
+            40.95373371392418,
+            0.6306550201704543
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.415888256128996,
+          "position": [
+            56.070617858459286,
+            54.24798367027063,
+            1.328738540870948
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.2037116853363026,
+          "position": [
+            209.55224646088482,
+            -44.87590513204681,
+            1.7620414269349665
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.6637491074854163,
+          "position": [
+            -156.52776332272748,
+            -37.04285381137948,
+            0.915062009116979
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.5889577129933152,
+          "position": [
+            -140.4803928334675,
+            13.976018002871285,
+            1.4239267421463235
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.9668832759054515,
+          "position": [
+            21.007564912205453,
+            -43.093212752934456,
+            0.5317858017479984
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.6796120770550163,
+          "position": [
+            79.37598819998578,
+            -2.964846376365685,
+            0.923786642380259
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.024262548262975,
+          "position": [
+            -20.598874396858832,
+            -17.025630344994944,
+            1.6633444015446364
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.270550210672064,
+          "position": [
+            -112.59753528225274,
+            13.186608128453813,
+            1.2488026158696353
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.54448957297923,
+          "position": [
+            100.95592735325573,
+            -18.326845862079484,
+            1.9494692651385765
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.2255566970494134,
+          "position": [
+            -36.025958414500025,
+            33.28550225217742,
+            0.6740561833771774
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.9407984253958768,
+          "position": [
+            -202.74880689912743,
+            23.503744218783467,
+            1.6174391339677323
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.7468270255662457,
+          "position": [
+            165.21023720559083,
+            -15.487773586709359,
+            1.5107548640614352
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.151909785435116,
+          "position": [
+            35.153889884296575,
+            0.18258644315543648,
+            1.7335503819893139
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.9698743972722152,
+          "position": [
+            -11.396731535356423,
+            23.056742602214186,
+            0.5334309184997185
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.101389402507202,
+          "position": [
+            64.73669599217425,
+            59.24055334132976,
+            1.7057641713789613
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.8631761985556481,
+          "position": [
+            -50.251765323447245,
+            23.551798747260705,
+            0.47474690920560647
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.9650723741276692,
+          "position": [
+            -146.0587132811204,
+            -37.11946260700949,
+            0.5307898057702181
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.8946591687730359,
+          "position": [
+            -163.09030231177894,
+            -22.762368293339428,
+            1.0420625428251697
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.3384317456033044,
+          "position": [
+            -184.544227471939,
+            -0.5893858955735922,
+            1.2861374600818174
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.579578980638912,
+          "position": [
+            140.48312864772618,
+            45.03829166683667,
+            0.8687684393514017
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.481647371099175,
+          "position": [
+            -62.140687254085094,
+            47.26121099180388,
+            1.9149060541045464
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.453341034306411,
+          "position": [
+            -142.46419946423705,
+            -24.484744649851066,
+            0.7993375688685261
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.811462089478179,
+          "position": [
+            39.214341642192494,
+            -21.097871877160827,
+            0.4463041492129985
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.4686741914702663,
+          "position": [
+            -57.52842792632083,
+            12.297534607703113,
+            1.9077708053086466
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.6933602308586035,
+          "position": [
+            6.816230551142496,
+            17.935202435004044,
+            1.4813481269722322
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.248636915576534,
+          "position": [
+            175.79452442549893,
+            35.79664397766801,
+            1.7867503035670937
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.089903862388908,
+          "position": [
+            -47.35328096784178,
+            -6.112328444769972,
+            0.5994471243138993
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.3845369192492605,
+          "position": [
+            -192.61095848777745,
+            -42.59176225726727,
+            0.7614953055870933
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.8006531893237986,
+          "position": [
+            -70.37639301776889,
+            -44.216683572070636,
+            0.44035925412808924
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 0.871402482665208,
+          "position": [
+            -175.35567807005754,
+            -10.002908576197193,
+            0.47927136546586446
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.5063217183598163,
+          "position": [
+            50.19035462693063,
+            -33.65944661360194,
+            0.828476945097899
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.1770233941569215,
+          "position": [
+            -59.768086607555716,
+            -36.487354616158555,
+            1.747362866786307
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.0404770523572637,
+          "position": [
+            -14.964637969629166,
+            3.2218122057896394,
+            0.5722623787964951
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.120795058740369,
+          "position": [
+            -69.2402311730792,
+            -20.87674191111019,
+            1.7164372823072032
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.2791207061179493,
+          "position": [
+            -209.8378827400908,
+            54.60841301621723,
+            1.2535163883648721
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock_pale",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.2787064346272583,
+          "position": [
+            18.995867388130307,
+            -47.02532594356146,
+            1.2532885390449922
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 6.197248781990853,
+          "position": [
+            188.9290157506278,
+            96.02505215175889,
+            3.0986243909954263
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 9.517596404613203,
+          "position": [
+            -69.31610828418701,
+            71.68393358857946,
+            4.758798202306601
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 6.642822467810456,
+          "position": [
+            16.94804669629707,
+            99.83652500155614,
+            3.321411233905228
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 10.90201932884079,
+          "position": [
+            -144.01832998634373,
+            101.32951735158537,
+            5.451009664420395
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 9.819164131614926,
+          "position": [
+            183.36697534826345,
+            101.07961490014071,
+            4.909582065807463
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 7.8646517075827855,
+          "position": [
+            124.73397059537132,
+            74.4300165414529,
+            3.9323258537913928
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 4.681590990243419,
+          "position": [
+            -75.10747745542176,
+            65.33308693410281,
+            2.3407954951217094
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 9.001392621050801,
+          "position": [
+            -114.70235969450451,
+            75.9220207103168,
+            4.5006963105254005
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "rock",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 10.590637808295575,
+          "position": [
+            237.38783969749568,
+            84.57247317726927,
+            5.295318904147788
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "ball_red",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 7.5,
+          "position": [
+            30,
+            8,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "ball_white",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 3.4,
+          "position": [
+            46,
+            22,
+            3.4
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "can",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 2.2,
+          "z_min": 0.0,
+          "z_max": 6.6,
+          "position": [
+            -18,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "can",
+      "shape": {
+        "type": "disk",
+        "config": {
+          "radius": 2.2,
+          "position": [
+            -18,
+            2,
+            6.6
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "bottle",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 2.8,
+          "z_min": 0.0,
+          "z_max": 9.5,
+          "position": [
+            -34,
+            16,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "bottle",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 2.1,
+          "position": [
+            -34,
+            16,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 16.92822834921716,
+          "position": [
+            -140,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": 0.14294266407378184
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 13.187815312171196,
+          "position": [
+            -114,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": -0.08781935124765769
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 12.361074960384368,
+          "position": [
+            -88,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": -0.09528256888809364
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 12.226240179657339,
+          "position": [
+            -62,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": 0.038976608274800144
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 16.401850027304686,
+          "position": [
+            -36,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": 0.10695097515215846
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 13.87684055756923,
+          "position": [
+            -10,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": 0.048059469554985856
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 15.79786246909796,
+          "position": [
+            16,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": -0.13044568565799206
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 14.963513901229366,
+          "position": [
+            42,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": 0.1287352844941547
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 15.69381730458854,
+          "position": [
+            68,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": 0.07858394309689408
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 13.868196467564001,
+          "position": [
+            94,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": -0.10099538079593492
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "wood",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 1.3,
+          "z_min": 0.0,
+          "z_max": 15.73481258612166,
+          "position": [
+            120,
+            44,
+            0
+          ]
+        }
+      },
+      "transform": [
+        {
+          "rotateY": -0.05261627345079891
+        }
+      ]
+    },
+    {
+      "type": "mesh",
+      "material_id": "rope",
+      "config": {
+        "vertices": [
+          [
+            -142,
+            43.6,
+            12.5
+          ],
+          [
+            122,
+            43.6,
+            12.5
+          ],
+          [
+            122,
+            44.4,
+            12.5
+          ],
+          [
+            -142,
+            44.4,
+            12.5
+          ],
+          [
+            -142,
+            43.6,
+            13.1
+          ],
+          [
+            122,
+            43.6,
+            13.1
+          ],
+          [
+            122,
+            44.4,
+            13.1
+          ],
+          [
+            -142,
+            44.4,
+            13.1
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            6,
+            2
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            7,
+            3
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            6,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "type": "ambient",
+      "config": {
+        "radiance": [
+          62,
+          80,
+          112
+        ]
+      }
+    },
+    {
+      "type": "directional",
+      "config": {
+        "direction": [
+          0.02,
+          -1.0,
+          -0.14
+        ],
+        "radiance": [
+          330,
+          252,
+          182
+        ]
+      }
+    },
+    {
+      "type": "directional",
+      "config": {
+        "direction": [
+          0.0,
+          0.2,
+          -1.0
+        ],
+        "radiance": [
+          60,
+          78,
+          106
+        ]
+      }
+    }
+  ]
+}

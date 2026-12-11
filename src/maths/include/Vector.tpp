@@ -24,25 +24,25 @@ bool Vector<Derived, N, T>::hasNaN() const
 template <template <typename> class Derived, std::size_t N, typename T>
 const T &Vector<Derived, N, T>::x() const
 {
-    return _data.at(0);
+    return _data[0];
 }
 
 template <template <typename> class Derived, std::size_t N, typename T>
 T &Vector<Derived, N, T>::x()
 {
-    return _data.at(0);
+    return _data[0];
 }
 
 template <template <typename> class Derived, std::size_t N, typename T>
 const T &Vector<Derived, N, T>::y() const
 {
-    return _data.at(1);
+    return _data[1];
 }
 
 template <template <typename> class Derived, std::size_t N, typename T>
 T &Vector<Derived, N, T>::y()
 {
-    return _data.at(1);
+    return _data[1];
 }
 
 template <template <typename> class Derived, std::size_t N, typename T>
@@ -50,14 +50,14 @@ const T &Vector<Derived, N, T>::z() const
     requires(N >= 3)
 
 {
-    return _data.at(2);
+    return _data[2];
 }
 
 template <template <typename> class Derived, std::size_t N, typename T>
 T &Vector<Derived, N, T>::z()
     requires(N >= 3)
 {
-    return _data.at(2);
+    return _data[2];
 }
 
 template <template <typename> class Derived, std::size_t N, typename T>

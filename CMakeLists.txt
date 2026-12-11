@@ -23,9 +23,19 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(raytracer VERSION 1.0
         LANGUAGES CXX)
 
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+
+set(THREADS_PREFER_PTHREAD_FLAG ON)
+find_package(Threads REQUIRED)
+
 add_library(warning_options INTERFACE)
 
-target_compile_options(warning_options INTERFACE -Wall -Wextra -Werror)
+target_compile_options(warning_options INTERFACE -Wall -Wextra -Werror
+        $<$<CONFIG:Release>:-O3;-march=native;-fno-math-errno>)
 
 add_subdirectory(src)
 
