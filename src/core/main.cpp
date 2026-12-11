@@ -5,6 +5,7 @@
 **
 */
 
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -36,7 +37,9 @@ void start(const std::string configPath)
     builder.buildScene(config);
     integrator.render(*builder.scene(), *builder.camera(), film);
 
-    const std::string outputPath = "output7.ppm";
+    // The image is named after the scene: config/cube.json -> cube.ppm.
+    const std::string stem = std::filesystem::path(configPath).stem().string();
+    const std::string outputPath = (stem.empty() ? "output" : stem) + ".ppm";
     raytracer::camera::Film::write(raytracer::camera::denoise(film),
         outputPath);
 
