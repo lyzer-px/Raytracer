@@ -1,0 +1,314 @@
+{
+  "background_color": [
+    126,
+    140,
+    158
+  ],
+  "samples_per_pixel": 280,
+  "max_depth": 7,
+  "camera": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "position": [
+      2,
+      -136,
+      44
+    ],
+    "target": [
+      2,
+      2,
+      7
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov": 48
+  },
+  "materials": [
+    {
+      "id": "floor",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          158,
+          156,
+          152
+        ]
+      }
+    },
+    {
+      "id": "chalk",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          214,
+          212,
+          206
+        ]
+      }
+    },
+    {
+      "id": "post",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          96,
+          94,
+          92
+        ]
+      }
+    },
+    {
+      "id": "bulb",
+      "type": "emissive",
+      "config": {
+        "radiance": [
+          255,
+          236,
+          196
+        ]
+      }
+    },
+    {
+      "id": "softbox",
+      "type": "emissive",
+      "config": {
+        "radiance": [
+          255,
+          250,
+          242
+        ]
+      }
+    }
+  ],
+  "primitives": [
+    {
+      "type": "geometric_primitive",
+      "material_id": "floor",
+      "shape": {
+        "type": "plane",
+        "config": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "chalk",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 8.0,
+          "position": [
+            -48,
+            0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "chalk",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 8.0,
+          "position": [
+            -24,
+            0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "chalk",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 8.0,
+          "position": [
+            0,
+            0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "chalk",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 8.0,
+          "position": [
+            24,
+            0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "chalk",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 8.0,
+          "position": [
+            48,
+            0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "post",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 0.7,
+          "z_min": 0.0,
+          "z_max": 33.0,
+          "position": [
+            -64,
+            -30,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "bulb",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 1.6,
+          "position": [
+            -64,
+            -30,
+            34.4
+          ]
+        }
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "softbox",
+      "config": {
+        "vertices": [
+          [
+            22,
+            -30,
+            51.6
+          ],
+          [
+            22,
+            -6,
+            51.6
+          ],
+          [
+            46,
+            -6,
+            51.6
+          ],
+          [
+            46,
+            -30,
+            51.6
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "type": "ambient",
+      "config": {
+        "radiance": [
+          20,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "type": "directional",
+      "config": {
+        "direction": [
+          -0.44,
+          0.56,
+          -0.7
+        ],
+        "radiance": [
+          250,
+          245,
+          232
+        ]
+      }
+    },
+    {
+      "type": "point",
+      "config": {
+        "position": [
+          -64,
+          -30,
+          34.4
+        ],
+        "intensity": [
+          3400,
+          2950,
+          2100
+        ]
+      }
+    },
+    {
+      "type": "area",
+      "config": {
+        "position": [
+          34,
+          -18,
+          51.0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "radius": 12.0,
+        "radiance": [
+          1500,
+          1470,
+          1430
+        ]
+      }
+    }
+  ]
+}

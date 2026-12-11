@@ -1,0 +1,448 @@
+{
+  "background_color": [
+    120,
+    134,
+    150
+  ],
+  "samples_per_pixel": 260,
+  "max_depth": 8,
+  "camera": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "position": [
+      4,
+      -150,
+      38
+    ],
+    "target": [
+      4,
+      4,
+      9
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov": 50
+  },
+  "materials": [
+    {
+      "id": "floor",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          150,
+          148,
+          144
+        ]
+      }
+    },
+    {
+      "id": "backdrop",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          206,
+          204,
+          198
+        ]
+      }
+    },
+    {
+      "id": "steel",
+      "type": "metal",
+      "config": {
+        "eta": [
+          0.04,
+          0.05,
+          0.1
+        ],
+        "k": [
+          3.87,
+          3.5,
+          3.23
+        ],
+        "fuzz": 0.08
+      }
+    },
+    {
+      "id": "clay",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          198,
+          110,
+          72
+        ]
+      }
+    },
+    {
+      "id": "moss",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          86,
+          132,
+          78
+        ]
+      }
+    },
+    {
+      "id": "crystal",
+      "type": "dielectric",
+      "config": {
+        "ior": 1.52
+      }
+    },
+    {
+      "id": "brass",
+      "type": "metal",
+      "config": {
+        "eta": [
+          0.17,
+          0.35,
+          1.5
+        ],
+        "k": [
+          3.1,
+          2.7,
+          1.9
+        ],
+        "fuzz": 0.12
+      }
+    },
+    {
+      "id": "slate",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          74,
+          78,
+          92
+        ]
+      }
+    },
+    {
+      "id": "softbox",
+      "type": "emissive",
+      "config": {
+        "radiance": [
+          255,
+          250,
+          240
+        ]
+      }
+    }
+  ],
+  "primitives": [
+    {
+      "type": "geometric_primitive",
+      "material_id": "floor",
+      "shape": {
+        "type": "plane",
+        "config": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "backdrop",
+      "config": {
+        "vertices": [
+          [
+            -104,
+            54,
+            0
+          ],
+          [
+            104,
+            54,
+            0
+          ],
+          [
+            104,
+            54,
+            92
+          ],
+          [
+            -104,
+            54,
+            92
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "steel",
+      "shape": {
+        "type": "sphere",
+        "config": {
+          "radius": 9.0,
+          "position": [
+            -60,
+            0,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "clay",
+      "shape": {
+        "type": "cylinder",
+        "config": {
+          "radius": 7.0,
+          "z_min": 0.0,
+          "z_max": 18.0,
+          "position": [
+            -36,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "moss",
+      "shape": {
+        "type": "cone",
+        "config": {
+          "radius": 9.0,
+          "z_min": 0.0,
+          "z_max": 20.0,
+          "position": [
+            -12,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "crystal",
+      "shape": {
+        "type": "disk",
+        "config": {
+          "radius": 10.0,
+          "position": [
+            12,
+            0,
+            11
+          ],
+          "inner_radius": 4.5
+        }
+      },
+      "transform": [
+        {
+          "rotateX": 1.5707963267948966
+        }
+      ]
+    },
+    {
+      "type": "geometric_primitive",
+      "material_id": "brass",
+      "shape": {
+        "type": "triangle",
+        "config": {
+          "v0": [
+            28,
+            0,
+            0
+          ],
+          "v1": [
+            44,
+            0,
+            0
+          ],
+          "v2": [
+            36,
+            0,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "slate",
+      "config": {
+        "vertices": [
+          [
+            52,
+            -8,
+            0
+          ],
+          [
+            68,
+            -8,
+            0
+          ],
+          [
+            68,
+            8,
+            0
+          ],
+          [
+            52,
+            8,
+            0
+          ],
+          [
+            52,
+            -8,
+            16
+          ],
+          [
+            68,
+            -8,
+            16
+          ],
+          [
+            68,
+            8,
+            16
+          ],
+          [
+            52,
+            8,
+            16
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            6,
+            2
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            7,
+            3
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            6,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "type": "ambient",
+      "config": {
+        "radiance": [
+          26,
+          27,
+          30
+        ]
+      }
+    },
+    {
+      "type": "directional",
+      "config": {
+        "direction": [
+          -0.38,
+          0.62,
+          -0.68
+        ],
+        "radiance": [
+          210,
+          206,
+          196
+        ]
+      }
+    },
+    {
+      "type": "area",
+      "config": {
+        "position": [
+          0,
+          -34,
+          74
+        ],
+        "normal": [
+          0,
+          0.22,
+          -0.97
+        ],
+        "radius": 22.0,
+        "radiance": [
+          1750,
+          1720,
+          1680
+        ]
+      }
+    }
+  ]
+}

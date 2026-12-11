@@ -1,0 +1,315 @@
+{
+  "background_color": [
+    8,
+    10,
+    18
+  ],
+  "samples_per_pixel": 300,
+  "max_depth": 9,
+  "camera": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "position": [
+      44,
+      -86,
+      32
+    ],
+    "target": [
+      0,
+      2,
+      9
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov": 48
+  },
+  "materials": [
+    {
+      "id": "floor",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          58,
+          58,
+          64
+        ]
+      }
+    },
+    {
+      "id": "copper",
+      "type": "metal",
+      "config": {
+        "eta": [
+          0.27,
+          0.68,
+          1.32
+        ],
+        "k": [
+          3.61,
+          2.62,
+          2.29
+        ],
+        "fuzz": 0.0
+      }
+    },
+    {
+      "id": "glass",
+      "type": "dielectric",
+      "config": {
+        "ior": 1.52
+      }
+    },
+    {
+      "id": "gold",
+      "type": "metal",
+      "config": {
+        "eta": [
+          0.17,
+          0.35,
+          1.5
+        ],
+        "k": [
+          3.1,
+          2.7,
+          1.9
+        ],
+        "fuzz": 0.04
+      }
+    },
+    {
+      "id": "ink",
+      "type": "lambertian",
+      "config": {
+        "albedo": [
+          36,
+          40,
+          52
+        ]
+      }
+    },
+    {
+      "id": "softbox",
+      "type": "emissive",
+      "config": {
+        "radiance": [
+          255,
+          248,
+          238
+        ]
+      }
+    }
+  ],
+  "primitives": [
+    {
+      "type": "geometric_primitive",
+      "material_id": "floor",
+      "shape": {
+        "type": "plane",
+        "config": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "mesh",
+      "material_id": "copper",
+      "config": {
+        "file": "assets/cube.obj"
+      },
+      "transform": [
+        {
+          "translate": [
+            -28.0,
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "scale": [
+            0.62,
+            0.62,
+            0.62
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mesh",
+      "material_id": "glass",
+      "config": {
+        "file": "assets/cube.obj"
+      },
+      "transform": [
+        {
+          "translate": [
+            0.0,
+            -6.0,
+            0.0
+          ]
+        },
+        {
+          "rotateZ": 0.6108652381980153
+        },
+        {
+          "scale": [
+            0.72,
+            0.72,
+            0.72
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mesh",
+      "material_id": "gold",
+      "config": {
+        "file": "assets/cube.obj"
+      },
+      "transform": [
+        {
+          "translate": [
+            27.0,
+            4.0,
+            2.868
+          ]
+        },
+        {
+          "rotateZ": 0.3490658503988659
+        },
+        {
+          "rotateX": 0.6108652381980153
+        },
+        {
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mesh",
+      "material_id": "ink",
+      "config": {
+        "file": "assets/cube.obj"
+      },
+      "transform": [
+        {
+          "translate": [
+            6.0,
+            42.0,
+            0.0
+          ]
+        },
+        {
+          "rotateZ": -0.20943951023931956
+        },
+        {
+          "scale": [
+            1.15,
+            1.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mesh",
+      "material_id": "softbox",
+      "config": {
+        "vertices": [
+          [
+            -26,
+            -14,
+            56
+          ],
+          [
+            -26,
+            20,
+            56
+          ],
+          [
+            26,
+            20,
+            56
+          ],
+          [
+            26,
+            -14,
+            56
+          ]
+        ],
+        "indices": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "type": "ambient",
+      "config": {
+        "radiance": [
+          14,
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "type": "area",
+      "config": {
+        "position": [
+          0,
+          3,
+          54
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "radius": 18.0,
+        "radiance": [
+          2050,
+          1950,
+          1820
+        ]
+      }
+    },
+    {
+      "type": "directional",
+      "config": {
+        "direction": [
+          0.52,
+          0.44,
+          -0.73
+        ],
+        "radiance": [
+          64,
+          62,
+          58
+        ]
+      }
+    }
+  ]
+}

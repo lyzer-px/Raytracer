@@ -120,6 +120,20 @@ def quad(mat, a, b, c, d, transform=None):
     return mesh(mat, [a, b, c, d], [(0, 1, 2), (0, 2, 3)], transform)
 
 
+def triangle(mat, a, b, c, transform=None):
+    """Normal is (b-a) x (c-a); wind counter-clockwise seen from the front."""
+    return shape(mat, "triangle",
+                 {"v0": list(a), "v1": list(b), "v2": list(c)}, transform)
+
+
+def obj(mat, path, transform=None):
+    """Mesh read from a Wavefront .obj instead of inline vertices."""
+    p = {"type": "mesh", "material_id": mat, "config": {"file": path}}
+    if transform:
+        p["transform"] = transform
+    return p
+
+
 def deg(a):
     """Transform::rotateX/Y/Z take radians, so scene angles are converted."""
     return math.radians(a)
@@ -515,9 +529,159 @@ def forest():
             "materials": mats, "primitives": prims, "lights": lights}
 
 
+
+# =========================================================================
+# 6. Cornell box: the reference scene for global illumination. Only the
+#    ceiling emits, so every lit surface that is not under it is lit by
+#    bounced light alone -- the red and green walls bleed onto the boxes
+#    and that bleed is the whole point. Needs the depth and the samples.
+# =========================================================================
+def cornell_box():
+    X, Y, Z = 28.0, 28.0, 56.0
+    mats = [matte("white", (186, 182, 176)), matte("red", (170, 48, 40)),
+            matte("green", (54, 148, 62)), glow("lamp", (255, 246, 228))]
+    prims = [
+        # Winding faces each quad inward; the -y side is left open for the
+        # camera, which is why there is no front wall.
+        quad("white", (-X, -Y, 0), (X, -Y, 0), (X, Y, 0), (-X, Y, 0)),
+        quad("white", (-X, -Y, Z), (-X, Y, Z), (X, Y, Z), (X, -Y, Z)),
+        quad("white", (-X, Y, 0), (X, Y, 0), (X, Y, Z), (-X, Y, Z)),
+        quad("red", (-X, -Y, 0), (-X, Y, 0), (-X, Y, Z), (-X, -Y, Z)),
+        quad("green", (X, Y, 0), (X, -Y, 0), (X, -Y, Z), (X, Y, Z)),
+        # The two blocks, each spun about its own axis: the transform list
+        # composes left to right, so the rotation is applied before the
+        # translation and the block turns in place.
+        box("white", (-9, -9, 0), (9, 9, 34),
+            [{"translate": [-11.0, 6.0, 0.0]}, {"rotateZ": deg(18.0)}]),
+        box("white", (-9, -9, 0), (9, 9, 17),
+            [{"translate": [12.0, -7.0, 0.0]}, {"rotateZ": deg(-17.0)}]),
+        # Visible lamp panel. The emissive material is what the camera sees;
+        # the area light below it is what actually samples, since only the
+        # lights list is sampled directly.
+        quad("lamp", (-11, -11, Z - 0.4), (-11, 11, Z - 0.4),
+             (11, 11, Z - 0.4), (11, -11, Z - 0.4)),
+    ]
+    lights = [ambient((8, 8, 10)),
+              area((0, 0, Z - 0.9), (0, 0, -1), 11.0, (2400, 2250, 1980))]
+    return {"background_color": (6, 6, 8),
+            "samples_per_pixel": 420, "max_depth": 12,
+            "camera": camera((0, -132, 28), (0, 0, 26), 40),
+            "materials": mats, "primitives": prims, "lights": lights}
+
+
+# =========================================================================
+# 7. Shape zoo: one of every shape the factory registers, in a row, so a
+#    change to any intersection routine is visible in a single frame.
+#    Left to right: sphere, cylinder, cone, annulus (disk with a hole,
+#    stood upright), bare triangle, inline mesh.
+# =========================================================================
+def shape_zoo():
+    mats = [matte("floor", (150, 148, 144)), matte("backdrop", (206, 204, 198)),
+            metal("steel", "silver", 0.08), matte("clay", (198, 110, 72)),
+            matte("moss", (86, 132, 78)), glass("crystal", 1.52),
+            metal("brass", "gold", 0.12), matte("slate", (74, 78, 92)),
+            glow("softbox", (255, 250, 240))]
+    prims = [
+        plane("floor"),
+        quad("backdrop", (-104, 54, 0), (104, 54, 0), (104, 54, 92),
+             (-104, 54, 92)),
+        sphere("steel", (-60, 0, 9), 9.0),
+        cylinder("clay", (-36, 0, 0), 7.0, 0.0, 18.0),
+        cone("moss", (-12, 0, 0), 9.0, 0.0, 20.0),
+        # Rotated upright so the hole reads; the shape's own position is
+        # applied after the rotation, so it turns about its own centre.
+        disk("crystal", (12, 0, 11), 10.0, inner=4.5,
+             transform=[{"rotateX": deg(90.0)}]),
+        triangle("brass", (28, 0, 0), (44, 0, 0), (36, 0, 20)),
+        box("slate", (52, -8, 0), (68, 8, 16)),
+    ]
+    lights = [ambient((26, 27, 30)),
+              sun((-0.38, 0.62, -0.68), (210, 206, 196)),
+              area((0, -34, 74), (0, 0.22, -0.97), 22.0, (1750, 1720, 1680))]
+    return {"background_color": (120, 134, 150),
+            "samples_per_pixel": 260, "max_depth": 8,
+            "camera": camera((4, -150, 38), (4, 4, 9), 50),
+            "materials": mats, "primitives": prims, "lights": lights}
+
+
+# =========================================================================
+# 8. Obj studio: the same assets/cube.obj loaded four times under different
+#    transforms and materials, which is the cheapest way to check that the
+#    loader, the baked mesh transform and the per-mesh BVH all behave.
+#    The file's cube spans (-10,-10,0) to (10,10,20).
+# =========================================================================
+def obj_studio():
+    mats = [matte("floor", (58, 58, 64)), metal("copper", "copper", 0.0),
+            glass("glass", 1.52), metal("gold", "gold", 0.04),
+            matte("ink", (36, 40, 52)), glow("softbox", (255, 248, 238))]
+    prims = [
+        plane("floor"),
+        obj("copper", "assets/cube.obj",
+            [{"translate": [-28.0, 2.0, 0.0]}, {"scale": [0.62, 0.62, 0.62]}]),
+        obj("glass", "assets/cube.obj",
+            [{"translate": [0.0, -6.0, 0.0]}, {"rotateZ": deg(35.0)},
+             {"scale": [0.72, 0.72, 0.72]}]),
+        # Tipped onto an edge: the z offset is what the rotation costs the
+        # lowest corner, so the cube still rests on the floor.
+        obj("gold", "assets/cube.obj",
+            [{"translate": [27.0, 4.0, 2.868]}, {"rotateZ": deg(20.0)},
+             {"rotateX": deg(35.0)}, {"scale": [0.5, 0.5, 0.5]}]),
+        obj("ink", "assets/cube.obj",
+            [{"translate": [6.0, 42.0, 0.0]}, {"rotateZ": deg(-12.0)},
+             {"scale": [1.15, 1.15, 0.45]}]),
+        quad("softbox", (-26, -14, 56), (-26, 20, 56), (26, 20, 56),
+             (26, -14, 56)),
+    ]
+    lights = [ambient((14, 15, 19)),
+              area((0, 3, 54), (0, 0, -1), 18.0, (2050, 1950, 1820)),
+              sun((0.52, 0.44, -0.73), (64, 62, 58))]
+    return {"background_color": (8, 10, 18),
+            "samples_per_pixel": 300, "max_depth": 9,
+            "camera": camera((44, -86, 32), (0, 2, 9), 48),
+            "materials": mats, "primitives": prims, "lights": lights}
+
+
+# =========================================================================
+# 9. Lighting study: five identical white spheres on a grey floor, lit by
+#    all four light types at once so their shadows can be compared in one
+#    frame -- the directional throws parallel hard shadows, the point one
+#    falls off with distance and fans out, the area light is the only one
+#    with a penumbra, and the ambient term is what fills the rest.
+# =========================================================================
+def lighting_study():
+    mats = [matte("floor", (158, 156, 152)), matte("chalk", (214, 212, 206)),
+            matte("post", (96, 94, 92)), glow("bulb", (255, 236, 196)),
+            glow("softbox", (255, 250, 242))]
+    prims = [plane("floor")]
+    for x in (-48, -24, 0, 24, 48):
+        prims.append(sphere("chalk", (x, 0, 8.0), 8.0))
+    prims += [
+        # Stands marking where the two local lights are, so the shadow
+        # directions in the render can be traced back to a source.
+        cylinder("post", (-64, -30, 0), 0.7, 0.0, 33.0),
+        sphere("bulb", (-64, -30, 34.4), 1.6),
+        quad("softbox", (22, -30, 51.6), (22, -6, 51.6), (46, -6, 51.6),
+             (46, -30, 51.6)),
+    ]
+    lights = [
+        ambient((20, 21, 25)),
+        sun((-0.44, 0.56, -0.70), (250, 245, 232)),
+        point((-64, -30, 34.4), (3400, 2950, 2100)),
+        area((34, -18, 51.0), (0, 0, -1), 12.0, (1500, 1470, 1430)),
+    ]
+    return {"background_color": (126, 140, 158),
+            "samples_per_pixel": 280, "max_depth": 7,
+            "camera": camera((2, -136, 44), (2, 2, 7), 48),
+            "materials": mats, "primitives": prims, "lights": lights}
+
+
 if __name__ == "__main__":
     write("material_study", material_study())
     write("living_room", living_room())
     write("beach", beach())
     write("solar_system", solar_system())
     write("forest", forest())
+    write("cornell_box", cornell_box())
+    write("shape_zoo", shape_zoo())
+    write("obj_studio", obj_studio())
+    write("lighting_study", lighting_study())
