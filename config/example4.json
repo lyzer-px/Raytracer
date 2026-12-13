@@ -95,7 +95,7 @@
     {
       "type": "directional",
       "config": {
-        "direction": [1.0, 1.0, 1.0],
+        "direction": [-1.0, -1.0, -1.0],
         "radiance":  [220, 200, 160]
       }
     },

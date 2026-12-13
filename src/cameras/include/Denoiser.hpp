@@ -55,7 +55,7 @@ inline Film denoise(const Film &src, double sigmaSpatial = 2.0,
                 }
             }
 
-            out.addSample(x, y, sum / weightSum);
+            out.setPixel(x, y, sum / weightSum);
         }
     }
     return out;

@@ -50,19 +50,17 @@ std::optional<shape::SurfaceInteraction> Scene::intersect(
     return _bvh->intersect(ray);
 }
 
-bool Scene::intersectAny(const maths::Ray &ray) const
-{
-    if (!_bvh)
-        return false;
-    return _bvh->intersectP(ray);
-}
-
 bool Scene::isOccluded(
     const maths::Point3d &origin, const maths::Vector3d &dir, double distance) const
 {
+    // A shadow ray that skims a surface which casts no shadow can hit it
+    // again and again at ~0 distance, one BVH search each time. Cap the passes:
+    // more glass than this between a point and a light is not worth a stall.
+    constexpr int MAX_PASSES = 32;
     maths::Point3d pos = origin;
     double remaining   = distance;
-    while (remaining > 0.001) {
+
+    for (int pass = 0; pass < MAX_PASSES && remaining > 0.001; ++pass) {
         const maths::Ray testRay{pos, dir, remaining};
         const auto blocker = intersect(testRay);
         if (!blocker)

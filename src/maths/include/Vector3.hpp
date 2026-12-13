@@ -31,7 +31,6 @@ public:
 
     Vector3 reflect(const Normal3<T> &normal) const;
 
-    Vector3 refract(const Vector3 &normal, const double &ratio);
 
     std::optional<Vector3> refraction(const Vector3 &normal,
         const double &ratio) const;

@@ -109,7 +109,7 @@ void RecursiveIntegrator::render(const scene::Scene &scene,
                     * (1.0 / _samplesPerPixel);
             }
 
-            film.addSample(x, y, accumulated);
+            film.setPixel(x, y, accumulated);
         }
     });
 }

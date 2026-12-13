@@ -1,6 +1,4 @@
 add_library(integrators STATIC IIntegrator.cpp
-        SimpleIntegrator.cpp
-        include/SimpleIntegrator.hpp
         RecursiveIntegrator.cpp
         include/RecursiveIntegrator.hpp)
 

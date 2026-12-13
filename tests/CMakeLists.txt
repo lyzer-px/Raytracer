@@ -19,6 +19,7 @@ add_executable(
         ParallelTests.cpp
         DenoiserTests.cpp
         ObjLoaderTests.cpp
+        BvhTests.cpp
 )
 target_include_directories(unit_tests PRIVATE
         ${CMAKE_SOURCE_DIR}/src/integrators/include)
@@ -27,6 +28,7 @@ target_link_libraries(
         maths
         camera
         shapes
+        accelerators
         Threads::Threads
         GTest::gtest_main
 )

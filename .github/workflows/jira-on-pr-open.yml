@@ -14,8 +14,10 @@ jobs:
 
       - name: Extract issue key
         id: extract
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          ISSUE=$(echo "${{ github.event.pull_request.title }}" | grep -oE '[A-Z]+-[0-9]+' | head -n1 || true)
+          ISSUE=$(echo "$PR_TITLE" | grep -oE '[A-Z]+-[0-9]+' | head -n1 || true)
           echo "issue=$ISSUE" >> $GITHUB_OUTPUT
 
       - name: Move to In Review (if dev)

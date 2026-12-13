@@ -13,7 +13,8 @@
 
 namespace raytracer::light {
 DirectionalLight::DirectionalLight(const nlohmann::json &config):
-    _direction{config["direction"].get<raytracer::maths::Vector3d>()},
+    _direction{config["direction"].get<raytracer::maths::Vector3d>()
+                   .normalize()},
     _radiance{config["radiance"].get<raytracer::maths::Color>()}
 {}
 
@@ -24,7 +25,9 @@ DirectionalLight::DirectionalLight(
 
 LightSample DirectionalLight::sample(const maths::Point3d &) const
 {
-    return LightSample{.wi = -_direction,
+    // wi is the direction the light travels, as PointLight and AreaLight
+    // return it, so "direction" in a scene file means sun-shining-this-way.
+    return LightSample{.wi = _direction,
         .radiance          = _radiance,
         .distance          = std::numeric_limits<double>::infinity()};
 }

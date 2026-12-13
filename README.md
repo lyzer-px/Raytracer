@@ -39,11 +39,12 @@ lands in the repository root as `raytracer`.
 ./raytracer config/cube.json
 ```
 
-The image is named after the scene and written to the current directory:
-`config/cube.json` renders to `cube.ppm`.
+The image is named after the scene and written to `renders/`, which is
+created if it does not exist: `config/cube.json` renders to
+`renders/cube.ppm`.
 
-> The film is fixed at 1920×1080 in `src/core/main.cpp`; the scene's
-> `resolution` only sets the camera's aspect ratio.
+> The image size is the camera's `resolution`; leave it out and you get
+> 1920×1080.
 
 ### Sample scenes
 
@@ -152,6 +153,9 @@ Every shape takes an optional `reverse_orientation`. A shape is placed by
 |---------------|-----------------------------------------------|
 | `ambient`     | `radiance`                                    |
 | `directional` | `direction`, `radiance`                       |
+
+`direction` is the way the light travels, so a sun overhead is
+`[0, 0, -1]`. It is normalised on load, so its length changes nothing.
 | `point`       | `position`, `intensity`                       |
 | `area`        | `position`, `normal`, `radius`, `radiance`    |
 

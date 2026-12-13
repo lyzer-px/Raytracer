@@ -16,7 +16,7 @@ class Film {
 public:
     Film(int width, int height);
 
-    void addSample(int x, int y, const maths::Color &color);
+    void setPixel(int x, int y, const maths::Color &color);
 
     const maths::Color &getPixel(int x, int y) const;
 

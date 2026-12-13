@@ -16,24 +16,27 @@ std::optional<ScatterRecord> Dielectric::scatter(const maths::Ray &ray,
     const shape::SurfaceInteraction &si) const
 {
     maths::Vector3d surfaceNormal;
-    const maths::Vector3d reflected = ray.direction.reflect(si.normal);
+    // Scattered rays arrive unnormalised (Lambertian and Metal both add a
+    // random vector), and every angle below is only an angle if this is unit.
+    const maths::Vector3d direction = ray.direction.normalize();
+    const maths::Vector3d reflected = direction.reflect(si.normal);
     double ratio;
     double cosTheta;
 
-    if (ray.direction.dot(si.normal) > 0) {
+    if (direction.dot(si.normal) > 0) {
         surfaceNormal = maths::Vector3d{-si.normal};
         ratio = _ior;
-        cosTheta = ray.direction.normalize().dot(si.normal);
+        cosTheta = direction.dot(si.normal);
     } else {
         surfaceNormal = maths::Vector3d{si.normal};
         ratio = 1.0 / _ior;
-        cosTheta = -ray.direction.dot(si.normal);
+        cosTheta = -direction.dot(si.normal);
     }
 
     const maths::Point3d reflectOrigin = si.hitPoint + surfaceNormal * 0.0001;
     const maths::Point3d refractOrigin = si.hitPoint - surfaceNormal * 0.0001;
 
-    const std::optional<maths::Vector3d> refracted = ray.direction.refraction(
+    const std::optional<maths::Vector3d> refracted = direction.refraction(
         surfaceNormal, ratio);
     double reflectionProbability;
     if (refracted)

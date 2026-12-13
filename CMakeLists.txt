@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.28)
 
 find_program(CPP_COMPILER NAMES clang++ REQUIRED FALSE)
 if(CPP_COMPILER)
-   set(CMAKE_C_COMPILER ${CPP_COMPILER} CACHE FILEPATH "clang++ compiler" FORCE)
+   set(CMAKE_CXX_COMPILER ${CPP_COMPILER} CACHE FILEPATH "clang++ compiler" FORCE)
    message(STATUS "Using clang++: ${CPP_COMPILER}")
 else()
    message(STATUS "clang++ not found, using default CXX compiler")
@@ -34,8 +34,13 @@ find_package(Threads REQUIRED)
 
 add_library(warning_options INTERFACE)
 
+# -march=native builds for this exact CPU: fast here, illegal instruction
+# on an older machine. Turn it off to hand the binary to someone else.
+option(RAYTRACER_NATIVE_ARCH "Optimise for the building machine's CPU" ON)
+
 target_compile_options(warning_options INTERFACE -Wall -Wextra -Werror
-        $<$<CONFIG:Release>:-O3;-march=native;-fno-math-errno>)
+        $<$<CONFIG:Release>:-O3;-fno-math-errno>
+        $<$<AND:$<CONFIG:Release>,$<BOOL:${RAYTRACER_NATIVE_ARCH}>>:-march=native>)
 
 add_subdirectory(src)
 

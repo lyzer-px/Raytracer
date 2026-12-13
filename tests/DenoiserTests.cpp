@@ -22,7 +22,7 @@ Film flatFilm(int w, int h, const Color &c)
 
     for (int y = 0; y < h; ++y)
         for (int x = 0; x < w; ++x)
-            film.addSample(x, y, c);
+            film.setPixel(x, y, c);
     return film;
 }
 } // namespace
@@ -52,7 +52,7 @@ TEST(Denoiser, ReducesLowAmplitudeNoise)
     for (int y = 0; y < 16; ++y)
         for (int x = 0; x < 16; ++x) {
             const double n = ((x + y) % 2 == 0) ? 0.03 : -0.03;
-            film.addSample(x, y, Color{BASE + n, BASE + n, BASE + n});
+            film.setPixel(x, y, Color{BASE + n, BASE + n, BASE + n});
         }
 
     const Film out = denoise(film);
@@ -74,7 +74,7 @@ TEST(Denoiser, ReducesLowAmplitudeNoise)
 TEST(Denoiser, LeavesOutliersBeyondRangeSigmaAlone)
 {
     Film film = flatFilm(16, 16, Color{0.2, 0.2, 0.2});
-    film.addSample(8, 8, Color{1.0, 1.0, 1.0});
+    film.setPixel(8, 8, Color{1.0, 1.0, 1.0});
 
     const Film out = denoise(film);
 
@@ -88,7 +88,7 @@ TEST(Denoiser, PreservesHighContrastEdge)
 
     for (int y = 0; y < 16; ++y)
         for (int x = 0; x < 16; ++x)
-            film.addSample(x, y, x < 8 ? Color{0.0, 0.0, 0.0}
+            film.setPixel(x, y, x < 8 ? Color{0.0, 0.0, 0.0}
                                        : Color{1.0, 1.0, 1.0});
 
     const Film out = denoise(film);

@@ -16,14 +16,14 @@ namespace raytracer::camera {
 Film::Film(int width, int height):
     _width{width},
     _height{height},
-    _buffer{static_cast<long unsigned int>(width * height),
+    _buffer{static_cast<std::size_t>(width) * static_cast<std::size_t>(height),
         maths::Color{0.0, 0.0, 0.0}}
 {
     assert(width > 0);
     assert(height > 0);
 }
 
-void Film::addSample(int x, int y, const maths::Color &color)
+void Film::setPixel(int x, int y, const maths::Color &color)
 {
     assert(x >= 0 && x < _width);
     assert(y >= 0 && y < _height);

@@ -38,7 +38,6 @@ public:
     [[nodiscard]] std::optional<shape::SurfaceInteraction> intersect(
         const maths::Ray &ray) const;
 
-    [[nodiscard]] bool intersectAny(const maths::Ray &ray) const;
 
     [[nodiscard]] bool isOccluded(const maths::Point3d &origin,
         const maths::Vector3d &dir, double distance) const;

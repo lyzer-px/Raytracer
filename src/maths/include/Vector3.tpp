@@ -66,16 +66,6 @@ Vector3<T> Vector3<T>::reflect(const Normal3<T> &normal) const
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::refract(const Vector3 &normal, const double &ratio)
-{
-    double cosTheta = std::min(-(*this).dot(normal), 1.0);
-    Vector3 rPerp   = (*this + normal * cosTheta) * ratio;
-    Vector3 rPara   = normal * -std::sqrt(std::abs(1.0 - rPerp.dot(rPerp)));
-
-    return rPerp + rPara;
-}
-
-template <typename T>
 std::optional<Vector3<T>> Vector3<T>::refraction(const Vector3 &normal,
     const double &ratio) const
 {
